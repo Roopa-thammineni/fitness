@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://fitnesstrack-vtv1.onrender.com/api/",
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:8080/api/",
 });
 
 export const UserSignUp = async (data) => API.post("/user/signup", data);
@@ -21,3 +21,9 @@ export const addWorkout = async (token, data) =>
   await API.post(`/user/workout`, data, {
     headers: { Authorization: `Bearer ${token}` },
   });
+
+export const getAISuggestions = async (token, data) =>
+  await API.post(`/ai/suggest`, data, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
