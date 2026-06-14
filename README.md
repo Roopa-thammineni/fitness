@@ -4,7 +4,7 @@ FitTrack AI is a modern, high-fidelity fitness tracking web application that all
 
 ### 🌐 Live Deployment
 * **Frontend (Vercel)**: [https://fitness-9lnjlcppi-t-roopa-sais-projects.vercel.app/](https://fitness-9lnjlcppi-t-roopa-sais-projects.vercel.app/)
-* **Backend (Render)**: [https://fitnesstrack-backend.onrender.com/](https://fitnesstrack-backend.onrender.com/) *(or your custom Render backend)*
+* **Backend (Render)**: [https://fitnesstrack-backend.onrender.com/](https://fitnesstrack-backend.onrender.com/) 
 
 ---
 
