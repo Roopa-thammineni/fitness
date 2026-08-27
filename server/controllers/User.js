@@ -27,8 +27,9 @@ export const UserRegister = async (req, res, next) => {
       img,
     });
     const createdUser = await user.save();
-    const token = jwt.sign({ id: createdUser._id }, process.env.JWT, {
-      expiresIn: "9999 years",
+    const secret = process.env.JWT || "super_secret_jwt_key_12345";
+    const token = jwt.sign({ id: createdUser._id }, secret, {
+      expiresIn: "365d",
     });
     return res.status(200).json({ token, user });
   } catch (error) {
@@ -52,8 +53,9 @@ export const UserLogin = async (req, res, next) => {
       return next(createError(403, "Incorrect password"));
     }
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT, {
-      expiresIn: "9999 years",
+    const secret = process.env.JWT || "super_secret_jwt_key_12345";
+    const token = jwt.sign({ id: user._id }, secret, {
+      expiresIn: "365d",
     });
 
     return res.status(200).json({ token, user });

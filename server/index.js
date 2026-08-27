@@ -31,24 +31,39 @@ app.get("/", async (req, res) => {
   });
 });
 
-const connectDB = () => {
+const connectDB = async () => {
   mongoose.set("strictQuery", true);
-  mongoose
-    .connect(process.env.MONGODB_URL)
-    .then(() => console.log("Connected to Mongo DB"))
-    .catch((err) => {
-      console.error("failed to connect with mongo");
-      console.error(err);
-    });
+  try {
+    if (!process.env.MONGODB_URL) {
+      throw new Error("MONGODB_URL is missing in environment variables (.env)");
+    }
+    await mongoose.connect(process.env.MONGODB_URL);
+    console.log("Connected to MongoDB successfully!");
+  } catch (err) {
+    console.error("Failed to connect to MongoDB:");
+    console.error(err.message);
+    if (process.env.MONGODB_URL?.includes("localhost")) {
+      console.error(
+        "\n⚠️ You are using a local MongoDB URI (mongodb://localhost:27017).\n" +
+        "- If running locally: Make sure local MongoDB service is started.\n" +
+        "- If deployed to cloud (Render/Vercel/Railway): Deployed servers cannot reach your computer's localhost. You must use a cloud database (like free MongoDB Atlas) and set MONGODB_URL in your host's environment variables.\n"
+      );
+    }
+  }
 };
+
+
+const PORT = process.env.PORT || 8080;
 
 const startServer = async () => {
   try {
-    connectDB();
-    app.listen(8080, () => console.log("Server started on port 8080"));
+    await connectDB();
+    app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
   } catch (error) {
-    console.log(error);
+    console.log("Error starting server:", error);
   }
 };
 
 startServer();
+
+

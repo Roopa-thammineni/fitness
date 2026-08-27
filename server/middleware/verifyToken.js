@@ -11,7 +11,8 @@ export const verifyToken = async (req, res, next) => {
 
     if (!token) return next(createError(401, "You are not authenticated"));
 
-    const decode = jwt.verify(token, process.env.JWT);
+    const secret = process.env.JWT || "super_secret_jwt_key_12345";
+    const decode = jwt.verify(token, secret);
     req.user = decode;
     return next();
   } catch (err) {
